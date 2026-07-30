@@ -1,0 +1,22 @@
+[
+    {
+        "id": 12,
+        "name": "Luis",
+        "lastname": "Argueta",
+        "age": 67,
+        "email": "largueta@gmail.com",
+        "password": "string",
+        "rol": "ADMIN",
+        "estado": "ACTIVE"
+    },
+    {
+        "id": 1,
+        "name": "Luu",
+        "lastname": "aRG",
+        "age": 81,
+        "email": "luis@gmail.com",
+        "password": "123455",
+        "rol": "USER",
+        "estado": "ACTIVE"
+    }
+]
