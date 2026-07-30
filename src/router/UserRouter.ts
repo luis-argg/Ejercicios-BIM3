@@ -30,4 +30,73 @@ export async function routes(req:IncomingMessage, res:ServerResponse){
         }));
     }
 
+    //CREATE
+
+    if (metod === "POST" && url === "/users/create") {
+            let body = "";
+
+            req.on("data", chunk => {
+                body += chunk;
+            });
+
+            req.on("end", async () => {
+                try {
+                    
+                    const user = JSON.parse(body);
+
+                    await service.save(user);
+
+                    res.writeHead(201);
+
+                    res.end(JSON.stringify({
+                        mensaje: "User added successfully."
+                    }));
+
+                } catch (error) {
+                    
+                    res.writeHead(400);
+
+                    res.end(JSON.stringify({
+                        mensaje: (error as Error).message
+                    }));
+                }
+            })
+        }
+
+    //UPDATE
+    
+    if(metod === "PUT" && url === "/users/update"){
+        let body = ""
+
+        req.on("info" , chunk =>{
+            body += chunk
+        });
+
+        req.on("end", async () =>{
+            try {
+                const user = JSON.parse(body)
+                await service.save(user)
+
+                res.writeHead(200)
+
+                res.end(JSON.stringify({
+                    mensaje : "User updated succesfully"
+                }))
+            } catch (error) {
+                res.writeHead(200);
+
+                res.end(JSON.stringify({
+                    mensaje: (error as Error).message
+                }))
+            }
+
+        })
+
+    }
+
+
+    //DELETE
+    if(metod === "DELETE" && url === "/users/delete"){
+        
+    }
 }
