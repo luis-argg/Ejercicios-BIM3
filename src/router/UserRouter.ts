@@ -10,7 +10,7 @@ export async function routes(req:IncomingMessage, res:ServerResponse){
     res.setHeader("Content-Type", "application/json");
 
     const url = req.url ?? ""
-    const metod = req.url ?? ""
+    const metod = req.method ?? ""
 
     //GET
     try {
@@ -68,7 +68,7 @@ export async function routes(req:IncomingMessage, res:ServerResponse){
     if(metod === "PUT" && url === "/users/update"){
         let body = ""
 
-        req.on("info" , chunk =>{
+        req.on("data" , chunk =>{
             body += chunk
         });
 
@@ -96,7 +96,24 @@ export async function routes(req:IncomingMessage, res:ServerResponse){
 
 
     //DELETE
-    if(metod === "DELETE" && url === "/users/delete"){
-        
+    if(metod === "DELETE" && url.startsWith("/users/delete/")){
+        try {
+            const id = Number(url.split("/").pop());
+
+            await service.delete(id);
+
+            res.writeHead(200);
+
+            res.end(JSON.stringify({
+                mensaje: "User deleted successfully."
+            }));
+
+        } catch (error) {
+            res.writeHead(500);
+
+            res.end(JSON.stringify({
+                mensaje: (error as Error).message
+            }));
+        }
     }
 }
